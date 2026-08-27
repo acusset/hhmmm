@@ -1,4 +1,8 @@
-import { notFound } from "next/navigation";
+import { revokeInviteAction } from "@/app/actions/invites";
+import { AppNavbar } from "@/components/AppNavbar";
+import { InviteForm } from "@/components/InviteForm";
+import { auth } from "@/lib/auth";
+import { getHouseholdForUser } from "@/lib/data";
 import {
   Badge,
   Box,
@@ -9,11 +13,7 @@ import {
   Stack,
   Text,
 } from "@chakra-ui/react";
-import { AppNavbar } from "@/components/AppNavbar";
-import { InviteForm } from "@/components/InviteForm";
-import { revokeInviteAction } from "@/app/actions/invites";
-import { auth } from "@/lib/auth";
-import { getHouseholdForUser } from "@/lib/data";
+import { notFound } from "next/navigation";
 
 export const metadata = { title: "Household" };
 
@@ -27,7 +27,9 @@ export default async function HouseholdPage({
   const household = await getHouseholdForUser(householdId, session!.user.id);
   if (!household) notFound();
 
-  const myMembership = household.memberships.find((m) => m.userId === session!.user.id);
+  const myMembership = household.memberships.find(
+    (m) => m.userId === session!.user.id,
+  );
   const isOwner = myMembership?.role === "OWNER";
 
   return (
@@ -38,7 +40,8 @@ export default async function HouseholdPage({
           <Stack gap="1">
             <Heading size="xl">{household.name}</Heading>
             <Text color="fg.muted">
-              {household.pets.length} pet{household.pets.length === 1 ? "" : "s"} ·{" "}
+              {household.pets.length} pet
+              {household.pets.length === 1 ? "" : "s"} ·{" "}
               {household.memberships.length} member
               {household.memberships.length === 1 ? "" : "s"}
             </Text>
@@ -56,12 +59,16 @@ export default async function HouseholdPage({
                   _last={{ borderBottomWidth: 0 }}
                 >
                   <Box>
-                    <Text fontWeight="medium">{m.user.name || m.user.email}</Text>
+                    <Text fontWeight="medium">
+                      {m.user.name || m.user.email}
+                    </Text>
                     <Text fontSize="sm" color="fg.muted">
                       {m.user.email}
                     </Text>
                   </Box>
-                  <Badge colorPalette={m.role === "OWNER" ? "brand" : "gray"}>{m.role}</Badge>
+                  <Badge colorPalette={m.role === "OWNER" ? "brand" : "gray"}>
+                    {m.role}
+                  </Badge>
                 </HStack>
               ))}
             </Box>
@@ -70,7 +77,12 @@ export default async function HouseholdPage({
           {isOwner && (
             <Stack gap="3">
               <Heading size="md">Invite a caregiver</Heading>
-              <Box borderWidth="1px" rounded="xl" p="5" bg={{ base: "white", _dark: "gray.950" }}>
+              <Box
+                borderWidth="1px"
+                rounded="xl"
+                p="5"
+                bg={{ base: "white", _dark: "gray.950" }}
+              >
                 <InviteForm householdId={household.id} />
               </Box>
 
@@ -87,11 +99,23 @@ export default async function HouseholdPage({
                       <Box>
                         <Text fontWeight="medium">{invite.email}</Text>
                         <Text fontSize="sm" color="fg.muted">
-                          Pending · expires {invite.expiresAt.toLocaleDateString()}
+                          Pending · expires{" "}
+                          {invite.expiresAt.toLocaleDateString()}
                         </Text>
                       </Box>
-                      <form action={revokeInviteAction.bind(null, invite.id, household.id)}>
-                        <Button type="submit" size="sm" variant="ghost" colorPalette="red">
+                      <form
+                        action={revokeInviteAction.bind(
+                          null,
+                          invite.id,
+                          household.id,
+                        )}
+                      >
+                        <Button
+                          type="submit"
+                          size="sm"
+                          variant="ghost"
+                          colorPalette="red"
+                        >
                           Revoke
                         </Button>
                       </form>

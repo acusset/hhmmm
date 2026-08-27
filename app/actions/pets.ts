@@ -1,11 +1,11 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
-import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { QOL_CATEGORIES, QOL_MAX, QOL_MIN } from "@/lib/qol";
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { z } from "zod";
 
 const petSchema = z.object({
   name: z.string().trim().min(1, "Please name your pet").max(60),
@@ -115,7 +115,10 @@ export async function logQolEntryAction(
   const { petId, entryDate, notes, ...scores } = parsed.data;
 
   const pet = await prisma.pet.findFirst({
-    where: { id: petId, household: { memberships: { some: { userId: session.user.id } } } },
+    where: {
+      id: petId,
+      household: { memberships: { some: { userId: session.user.id } } },
+    },
   });
   if (!pet) return { error: "You don't have access to that pet" };
 

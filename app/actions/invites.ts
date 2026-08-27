@@ -1,12 +1,12 @@
 "use server";
 
+import { auth } from "@/lib/auth";
+import { sendInviteEmail } from "@/lib/mail";
+import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { auth } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
-import { sendInviteEmail } from "@/lib/mail";
-import { headers } from "next/headers";
 
 const inviteSchema = z.object({
   email: z.string().trim().toLowerCase().email("Please enter a valid email"),
@@ -80,7 +80,8 @@ export async function sendInviteAction(
   const result = await sendInviteEmail({
     to: email,
     householdName: household.name,
-    inviterName: session.user.name || session.user.email || "A household member",
+    inviterName:
+      session.user.name || session.user.email || "A household member",
     inviteUrl,
   });
 
@@ -88,7 +89,10 @@ export async function sendInviteAction(
   return { success: true, inviteUrl: result.delivered ? undefined : inviteUrl };
 }
 
-export async function revokeInviteAction(inviteId: string, householdId: string) {
+export async function revokeInviteAction(
+  inviteId: string,
+  householdId: string,
+) {
   const session = await auth();
   if (!session?.user?.id) redirect("/login");
 
@@ -131,12 +135,22 @@ export async function acceptInviteAction(
   await prisma.$transaction([
     prisma.membership.upsert({
       where: {
-        userId_householdId: { userId: session.user.id, householdId: invite.householdId },
+        userId_householdId: {
+          userId: session.user.id,
+          householdId: invite.householdId,
+        },
       },
-      create: { userId: session.user.id, householdId: invite.householdId, role: "MEMBER" },
+      create: {
+        userId: session.user.id,
+        householdId: invite.householdId,
+        role: "MEMBER",
+      },
       update: {},
     }),
-    prisma.invite.update({ where: { id: invite.id }, data: { status: "ACCEPTED" } }),
+    prisma.invite.update({
+      where: { id: invite.id },
+      data: { status: "ACCEPTED" },
+    }),
   ]);
 
   revalidatePath("/dashboard");

@@ -1,14 +1,25 @@
 "use client";
 
-import { useActionState } from "react";
-import NextLink from "next/link";
-import { Button, Field, Fieldset, Input, Link, Stack, Text } from "@chakra-ui/react";
 import { registerAction, type RegisterState } from "@/app/actions/auth";
+import {
+  Button,
+  Field,
+  Fieldset,
+  Input,
+  Link,
+  Stack,
+  Text,
+} from "@chakra-ui/react";
+import NextLink from "next/link";
+import { useActionState } from "react";
 
 const initialState: RegisterState = {};
 
 export function RegisterForm() {
-  const [state, formAction, pending] = useActionState(registerAction, initialState);
+  const [state, formAction, pending] = useActionState(
+    registerAction,
+    initialState,
+  );
 
   return (
     <form action={formAction}>
@@ -46,12 +57,19 @@ export function RegisterForm() {
 
           <Field.Root invalid={!!state.fieldErrors?.householdName}>
             <Field.Label>Household name</Field.Label>
-            <Input name="householdName" placeholder="e.g. The Smith Family" required />
+            <Input
+              name="householdName"
+              placeholder="e.g. The Smith Family"
+              required
+            />
             <Field.HelperText>
-              You can invite others to this household once your account is set up.
+              You can invite others to this household once your account is set
+              up.
             </Field.HelperText>
             {state.fieldErrors?.householdName && (
-              <Field.ErrorText>{state.fieldErrors.householdName}</Field.ErrorText>
+              <Field.ErrorText>
+                {state.fieldErrors.householdName}
+              </Field.ErrorText>
             )}
           </Field.Root>
 

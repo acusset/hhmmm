@@ -1,4 +1,9 @@
-import { notFound } from "next/navigation";
+import { AppNavbar } from "@/components/AppNavbar";
+import { QolEntryForm } from "@/components/QolEntryForm";
+import { QolTrendChart, type TrendPoint } from "@/components/QolTrendChart";
+import { auth } from "@/lib/auth";
+import { getPetForUser } from "@/lib/data";
+import { QOL_TOTAL_MAX, qolStatus, qolTotal } from "@/lib/qol";
 import {
   Badge,
   Box,
@@ -10,12 +15,7 @@ import {
   Table,
   Text,
 } from "@chakra-ui/react";
-import { AppNavbar } from "@/components/AppNavbar";
-import { QolEntryForm } from "@/components/QolEntryForm";
-import { QolTrendChart, type TrendPoint } from "@/components/QolTrendChart";
-import { auth } from "@/lib/auth";
-import { getPetForUser } from "@/lib/data";
-import { qolStatus, qolTotal, QOL_TOTAL_MAX } from "@/lib/qol";
+import { notFound } from "next/navigation";
 
 export async function generateMetadata({
   params,
@@ -43,7 +43,10 @@ export default async function PetPage({
     (a, b) => a.entryDate.getTime() - b.entryDate.getTime(),
   );
   const trendData: TrendPoint[] = chronological.map((e) => ({
-    date: e.entryDate.toLocaleDateString(undefined, { month: "short", day: "numeric" }),
+    date: e.entryDate.toLocaleDateString(undefined, {
+      month: "short",
+      day: "numeric",
+    }),
     total: qolTotal(e),
   }));
 
@@ -67,15 +70,21 @@ export default async function PetPage({
             </HStack>
             <Text color="fg.muted">
               {pet.species.charAt(0) + pet.species.slice(1).toLowerCase()}
-              {pet.breed ? ` · ${pet.breed}` : ""} · {pet.household.memberships.length}{" "}
-              caregiver{pet.household.memberships.length === 1 ? "" : "s"}
+              {pet.breed ? ` · ${pet.breed}` : ""} ·{" "}
+              {pet.household.memberships.length} caregiver
+              {pet.household.memberships.length === 1 ? "" : "s"}
             </Text>
           </Stack>
 
           <SimpleGrid columns={{ base: 1, lg: 2 }} gap="8" alignItems="start">
             <Stack gap="4">
               <Heading size="md">Trend</Heading>
-              <Box borderWidth="1px" rounded="xl" p="5" bg={{ base: "white", _dark: "gray.950" }}>
+              <Box
+                borderWidth="1px"
+                rounded="xl"
+                p="5"
+                bg={{ base: "white", _dark: "gray.950" }}
+              >
                 {trendData.length > 0 ? (
                   <QolTrendChart data={trendData} />
                 ) : (
@@ -113,7 +122,11 @@ export default async function PetPage({
                             <Table.Cell>
                               {entry.loggedBy.name || entry.loggedBy.email}
                             </Table.Cell>
-                            <Table.Cell maxW="xs" whiteSpace="normal" color="fg.muted">
+                            <Table.Cell
+                              maxW="xs"
+                              whiteSpace="normal"
+                              color="fg.muted"
+                            >
                               {entry.notes || "—"}
                             </Table.Cell>
                           </Table.Row>
@@ -127,7 +140,12 @@ export default async function PetPage({
 
             <Stack gap="4">
               <Heading size="md">Log a check-in</Heading>
-              <Box borderWidth="1px" rounded="xl" p="6" bg={{ base: "white", _dark: "gray.950" }}>
+              <Box
+                borderWidth="1px"
+                rounded="xl"
+                p="6"
+                bg={{ base: "white", _dark: "gray.950" }}
+              >
                 <QolEntryForm petId={pet.id} />
               </Box>
             </Stack>

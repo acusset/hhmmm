@@ -1,4 +1,5 @@
-import NextLink from "next/link";
+import { AppNavbar } from "@/components/AppNavbar";
+import { QOL_CATEGORIES } from "@/lib/qol";
 import {
   Badge,
   Box,
@@ -11,9 +12,8 @@ import {
   Stack,
   Text,
 } from "@chakra-ui/react";
+import NextLink from "next/link";
 import { LuActivity, LuHeartPulse, LuUsers } from "react-icons/lu";
-import { AppNavbar } from "@/components/AppNavbar";
-import { QOL_CATEGORIES } from "@/lib/qol";
 
 const FEATURES = [
   {
@@ -62,7 +62,11 @@ export default function HomePage() {
           </Stack>
         </Container>
 
-        <Box bg={{ base: "white", _dark: "gray.950" }} borderTopWidth="1px" borderBottomWidth="1px">
+        <Box
+          bg={{ base: "white", _dark: "gray.950" }}
+          borderTopWidth="1px"
+          borderBottomWidth="1px"
+        >
           <Container maxW="6xl" py={{ base: 12, md: 20 }}>
             <SimpleGrid columns={{ base: 1, md: 3 }} gap="10">
               {FEATURES.map((f) => (

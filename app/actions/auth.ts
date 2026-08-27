@@ -1,16 +1,20 @@
 "use server";
 
-import bcrypt from "bcryptjs";
-import { z } from "zod";
-import { prisma } from "@/lib/prisma";
 import { signIn } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import bcrypt from "bcryptjs";
 import { AuthError } from "next-auth";
+import { z } from "zod";
 
 const registerSchema = z.object({
   name: z.string().trim().min(1, "Please enter your name").max(100),
   email: z.string().trim().toLowerCase().email("Please enter a valid email"),
   password: z.string().min(8, "Password must be at least 8 characters").max(72),
-  householdName: z.string().trim().min(1, "Please name your household").max(100),
+  householdName: z
+    .string()
+    .trim()
+    .min(1, "Please name your household")
+    .max(100),
 });
 
 export type RegisterState = {
@@ -41,7 +45,9 @@ export async function registerAction(
 
   const existing = await prisma.user.findUnique({ where: { email } });
   if (existing) {
-    return { fieldErrors: { email: "An account with this email already exists" } };
+    return {
+      fieldErrors: { email: "An account with this email already exists" },
+    };
   }
 
   const passwordHash = await bcrypt.hash(password, 12);

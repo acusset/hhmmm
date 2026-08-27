@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { logQolEntryAction, type QolEntryFormState } from "@/app/actions/pets";
+import { QOL_CATEGORIES, type QolCategoryKey } from "@/lib/qol";
 import {
   Button,
   Field,
@@ -12,8 +13,7 @@ import {
   Text,
   Textarea,
 } from "@chakra-ui/react";
-import { logQolEntryAction, type QolEntryFormState } from "@/app/actions/pets";
-import { QOL_CATEGORIES, type QolCategoryKey } from "@/lib/qol";
+import { useActionState, useEffect, useRef, useState } from "react";
 
 const initialState: QolEntryFormState = {};
 
@@ -29,9 +29,13 @@ function defaultScores(): Record<QolCategoryKey, number> {
 }
 
 export function QolEntryForm({ petId }: { petId: string }) {
-  const [state, formAction, pending] = useActionState(logQolEntryAction, initialState);
+  const [state, formAction, pending] = useActionState(
+    logQolEntryAction,
+    initialState,
+  );
   const formRef = useRef<HTMLFormElement>(null);
-  const [scores, setScores] = useState<Record<QolCategoryKey, number>>(defaultScores);
+  const [scores, setScores] =
+    useState<Record<QolCategoryKey, number>>(defaultScores);
   const [handledState, setHandledState] = useState(state);
 
   if (state !== handledState) {
@@ -54,7 +58,12 @@ export function QolEntryForm({ petId }: { petId: string }) {
         <Stack gap="5">
           <Field.Root maxW="xs">
             <Field.Label>Date</Field.Label>
-            <Input name="entryDate" type="date" defaultValue={todayIso()} required />
+            <Input
+              name="entryDate"
+              type="date"
+              defaultValue={todayIso()}
+              required
+            />
           </Field.Root>
 
           <Stack gap="5">
@@ -95,7 +104,11 @@ export function QolEntryForm({ petId }: { petId: string }) {
 
           <Field.Root>
             <Field.Label>Notes (optional)</Field.Label>
-            <Textarea name="notes" rows={2} placeholder="Anything worth remembering about today" />
+            <Textarea
+              name="notes"
+              rows={2}
+              placeholder="Anything worth remembering about today"
+            />
           </Field.Root>
 
           {state.error && (

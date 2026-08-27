@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import { Provider } from "@/components/ui/provider";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: {
