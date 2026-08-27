@@ -1,8 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
-import { Button, Stack, Text } from "@chakra-ui/react";
 import { acceptInviteAction, type AcceptInviteState } from "@/app/actions/invites";
+import { Button, Stack, Text } from "@chakra-ui/react";
+import { useActionState } from "react";
 
 const initialState: AcceptInviteState = {};
 

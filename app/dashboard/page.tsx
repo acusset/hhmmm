@@ -1,4 +1,7 @@
-import NextLink from "next/link";
+import { AppNavbar } from "@/components/AppNavbar";
+import { PetCard } from "@/components/PetCard";
+import { auth } from "@/lib/auth";
+import { getHouseholdsForUser } from "@/lib/data";
 import {
   Badge,
   Box,
@@ -11,11 +14,8 @@ import {
   Stack,
   Text,
 } from "@chakra-ui/react";
+import NextLink from "next/link";
 import { LuPlus, LuUsers } from "react-icons/lu";
-import { AppNavbar } from "@/components/AppNavbar";
-import { PetCard } from "@/components/PetCard";
-import { auth } from "@/lib/auth";
-import { getHouseholdsForUser } from "@/lib/data";
 
 export const metadata = { title: "Dashboard" };
 

@@ -1,8 +1,8 @@
-import NextLink from "next/link";
-import { Box, Button, Container, Flex, HStack, Heading, Link } from "@chakra-ui/react";
-import { auth } from "@/lib/auth";
 import { signOutAction } from "@/app/actions/session";
 import { ColorModeButton } from "@/components/ui/color-mode";
+import { auth } from "@/lib/auth";
+import { Box, Button, Container, Flex, Heading, HStack, Link } from "@chakra-ui/react";
+import NextLink from "next/link";
 
 export async function AppNavbar() {
   const session = await auth();

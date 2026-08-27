@@ -1,7 +1,7 @@
-import NextLink from "next/link";
-import { Badge, Box, HStack, Heading, LinkBox, LinkOverlay, Stack, Text } from "@chakra-ui/react";
+import { QOL_TOTAL_MAX,qolStatus, qolTotal } from "@/lib/qol";
+import { Badge, Box, Heading, HStack, LinkBox, LinkOverlay, Stack, Text } from "@chakra-ui/react";
 import type { Pet, QolEntry } from "@prisma/client";
-import { qolStatus, qolTotal, QOL_TOTAL_MAX } from "@/lib/qol";
+import NextLink from "next/link";
 
 const SPECIES_EMOJI: Record<string, string> = {
   DOG: "🐶",

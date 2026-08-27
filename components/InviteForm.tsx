@@ -1,8 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
+import { type InviteFormState,sendInviteAction } from "@/app/actions/invites";
 import { Button, Field, HStack, Input, Stack, Text } from "@chakra-ui/react";
-import { sendInviteAction, type InviteFormState } from "@/app/actions/invites";
+import { useActionState } from "react";
 
 const initialState: InviteFormState = {};
 

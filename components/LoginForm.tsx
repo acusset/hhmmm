@@ -1,9 +1,9 @@
 "use client";
 
-import { useActionState } from "react";
-import NextLink from "next/link";
-import { Button, Field, Fieldset, Input, Link, Stack, Text } from "@chakra-ui/react";
 import { loginAction, type LoginState } from "@/app/actions/auth";
+import { Button, Field, Fieldset, Input, Link, Stack, Text } from "@chakra-ui/react";
+import NextLink from "next/link";
+import { useActionState } from "react";
 
 const initialState: LoginState = {};
 
